@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "CommonJS", "moduleResolution": "Node",
+    "rootDir": "src", "outDir": "dist", "strict": true,
+    "esModuleInterop": true, "skipLibCheck": true, "types": ["node"]
+  },
+  "include": ["src/main/**/*.ts", "src/preload/**/*.ts", "src/library/**/*.ts", "src/database/**/*.ts", "src/progress/**/*.ts", "src/shared/**/*.ts"]
+}

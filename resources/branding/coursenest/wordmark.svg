@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 224"><g><path fill="#4263BB" d="M39 3C35 2 32 5 32 10L32 89C32 106 78 129 123 131L123 62C123 31 79 7 39 3Z"/>
+<path fill="#4263BB" d="M217 3C221 2 224 5 224 10L224 89C224 106 178 129 133 131L133 62C133 31 177 7 217 3Z"/>
+<path fill="#60B4AB" d="M13 78C10 73 5 75 5 82C4 144 47 204 107 216C160 227 210 205 239 165C243 160 241 156 236 159C183 196 116 195 67 161C41 143 23 111 13 78Z"/>
+<path fill="#60B4AB" d="M242 78C245 73 251 75 251 82C252 120 229 145 191 157C149 171 108 163 76 144C71 141 73 137 78 139C139 160 211 143 242 78Z"/></g><text x="285" y="150" font-family="Segoe UI, sans-serif" font-size="93" font-weight="600" letter-spacing="-3"><tspan fill="#4263BB">Course</tspan><tspan fill="#60B4AB">Nest</tspan></text></svg>

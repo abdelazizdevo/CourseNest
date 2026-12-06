@@ -1,0 +1,67 @@
+{
+  "name": "course-tracker",
+  "productName": "CourseNest",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=22.12.0" },
+  "description": "An offline desktop home for downloaded courses and learning progress.",
+  "author": "CourseNest",
+  "main": "dist/main/index.js",
+  "scripts": {
+    "postinstall": "node node_modules/electron/install.js",
+    "prebuild": "node scripts/make-icon.cjs",
+    "build": "tsc -p tsconfig.main.json && tsc -p tsconfig.json && vite build",
+    "start": "node scripts/start.cjs",
+    "dev": "npm run build && node scripts/start.cjs --update-installed",
+    "test": "tsc -p tsconfig.main.json && node --test tests/*.test.cjs",
+    "smoke": "node scripts/run-smoke.cjs",
+    "smoke:ui": "node scripts/run-smoke.cjs --show",
+    "package": "npm run build && electron-builder --win --dir",
+    "setup": "node scripts/build-installer.cjs",
+    "verify:setup": "node scripts/verify-installer.cjs",
+    "release:prepare": "node scripts/prepare-github-release.cjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "electron": "^42.0.0",
+    "electron-builder": "^26.0.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0"
+  },
+  "overrides": {
+    "@electron/asar": "^4.3.4",
+    "minimatch": "^11.0.10",
+    "tar": "^8.1.3"
+  },
+  "build": {
+    "appId": "local.coursepath.desktop",
+    "productName": "CourseNest",
+    "directories": { "output": "release" },
+    "files": ["dist/**/*", "resources/icon.png", "resources/icon.ico", "package.json"],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "resources/icon.ico",
+      "signAndEditExecutable": true,
+      "signExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "selectPerMachineByDefault": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "CourseNest",
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "CourseNest-Setup-${version}-${arch}.${ext}"
+    },
+    "asar": true
+  }
+}
